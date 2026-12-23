@@ -30,7 +30,7 @@
 :root{
   color-scheme:light;
   --paper:#F6F1E7; --paper-raised:#FBF8F2; --sand:#E9E1D2; --hairline:#D8CFBF; --field-line:#8C8475;
-  --ink:#22201C; --ink-muted:#5E584F;
+  --ink:#22201C; --hair:#22201C; --ink-muted:#5E584F;
   --clay:#A84B29; --on-accent:#FBF8F2;
   --lapis:#1F4E8C; --saffron:#E3A52B;
   --block:#1F4E8C; --on-block:#F6F1E7; --on-block-muted:#C7CDD3; --block-line:#557BA3;
@@ -43,7 +43,7 @@
   :root:not([data-theme="light"]){
     color-scheme:dark;
     --paper:#1C1A17; --paper-raised:#26231F; --sand:#34302A; --hairline:#3D3832; --field-line:#8A8172;
-    --ink:#F3EDE2; --ink-muted:#B3AA9C;
+    --ink:#F3EDE2; --hair:#5E4030; --ink-muted:#B3AA9C;
     --clay:#E08A63; --on-accent:#1C1A17;
     --lapis:#7FA6DC; --saffron:#E3A52B;
     --block:#1F4E8C; --on-block:#F6F1E7; --on-block-muted:#C7CDD3; --block-line:#557BA3;
@@ -52,7 +52,7 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --paper:#1C1A17; --paper-raised:#26231F; --sand:#34302A; --hairline:#3D3832; --field-line:#8A8172;
-  --ink:#F3EDE2; --ink-muted:#B3AA9C;
+  --ink:#F3EDE2; --hair:#5E4030; --ink-muted:#B3AA9C;
   --clay:#E08A63; --on-accent:#1C1A17;
   --lapis:#7FA6DC; --saffron:#E3A52B;
   --block:#1F4E8C; --on-block:#F6F1E7; --on-block-muted:#C7CDD3; --block-line:#557BA3;
@@ -113,7 +113,7 @@ a{color:inherit}
 /* Drawings */
 .art{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .art path{fill:none}
-.i-ink,.p-ink{stroke:var(--ink)}.i-clay,.p-clay{stroke:var(--clay)}.i-lapis,.p-lapis{stroke:var(--lapis)}.p-saffron{stroke:var(--saffron)}.p-sand{stroke:var(--sand)}.i-paper,.p-paper{stroke:var(--paper)}.p-skin{stroke:#DDA47C}.p-skin2{stroke:#F0C9A4}.p-skin3{stroke:#A8704A}
+.i-ink,.p-ink{stroke:var(--ink)}.p-hair{stroke:var(--hair,#22201C)}.i-face{stroke:#22201C}.i-clay,.p-clay{stroke:var(--clay)}.i-lapis,.p-lapis{stroke:var(--lapis)}.p-saffron{stroke:var(--saffron)}.p-sand{stroke:var(--sand)}.i-paper,.p-paper{stroke:var(--paper)}.p-skin{stroke:#DDA47C}.p-skin2{stroke:#F0C9A4}.p-skin3{stroke:#A8704A}
 .spark{fill:var(--saffron);stroke:var(--ink);stroke-width:2.5;offset-distance:0%;offset-rotate:0deg}
 .fr{visibility:hidden}.f0{visibility:visible}
 @media (prefers-reduced-motion:no-preference){
