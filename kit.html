@@ -594,7 +594,7 @@ section[id]{scroll-margin-top:12px}
       $('c-tag').textContent = `${TOPICS[t]} · ${LEVELS[l]}`; $('c-name').textContent = c.n; $('c-about').textContent = c.d;
       $('c-facts').replaceChildren(...[`Taught by ${c.by}`, c.h, c.b, 'Needs an internet connection'].map(x => { const li = document.createElement('li'); li.textContent = x; return li; }));
       $('c-direct').href = $('c-open').href = c.u;
-      $('c-next').hidden = !n; if (n) $('c-next-a').textContent = `When you finish: ${n.n}`;
+      $('c-next').hidden = !n; $('c-cert').hidden = t !== 'ai'; if (n) $('c-next-a').textContent = `When you finish: ${n.n}`;
     };
     paint();
     const show = flow(['path', 'level', 'course', 'course-done'], id => { if (id === 'course-done' && !signed) { $('course-done').hidden = true; $('path').hidden = false; } });

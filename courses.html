@@ -456,7 +456,7 @@ section[id]{scroll-margin-top:12px}
   <p class="note">Don't want to sign up? <a id="c-direct" href="https://www.netacad.com/" target="_blank" rel="noopener">Go to the course</a>.</p></div>
 <div id="course-done"><p class="eyebrow">You're signed up</p><h1 tabindex="-1">Your course is ready.</h1><p class="lead" id="j-msg"></p>
   <p><a class="btn" id="c-open" href="https://www.netacad.com/" target="_blank" rel="noopener">Open my course</a></p>
-  <h2>What next?</h2><ul class="picks"><li id="c-next"><a href="#course" data-open="course" id="c-next-a">See the next course</a></li><li><a href="#path" data-open="path">Choose another course</a></li><li><a href="start.html">Go back to your first steps</a></li></ul></div>
+  <h2>What next?</h2><ul class="picks"><li id="c-next"><a href="#course" data-open="course" id="c-next-a">See the next course</a></li><li id="c-cert" hidden><a href="certified.html">Get certified: study for the Claude Associate exam</a></li><li><a href="#path" data-open="path">Choose another course</a></li><li><a href="start.html">Go back to your first steps</a></li></ul></div>
 </div></section>
 </main>
 <footer class="site-foot"><div class="wrap"><div class="foot-line"><a class="brand" href="index.html" aria-label="Right2Net home"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="mark-arcs" fill="none" stroke-width="9" stroke-linecap="round"><path d="M34.44 62.44 A22 22 0 0 1 65.56 62.44"/><path d="M20.3 48.3 A42 42 0 0 1 79.7 48.3"/><path d="M6.16 34.16 A62 62 0 0 1 93.84 34.16"/></g><circle class="mark-dot" cx="50" cy="78" r="9"/></svg><span>Right<b>2</b>Net</span></a><span>© <span id="yr">2026</span> Right2Net. Internet access is a right.</span></div>
@@ -598,7 +598,7 @@ section[id]{scroll-margin-top:12px}
       $('c-tag').textContent = `${TOPICS[t]} · ${LEVELS[l]}`; $('c-name').textContent = c.n; $('c-about').textContent = c.d;
       $('c-facts').replaceChildren(...[`Taught by ${c.by}`, c.h, c.b, 'Needs an internet connection'].map(x => { const li = document.createElement('li'); li.textContent = x; return li; }));
       $('c-direct').href = $('c-open').href = c.u;
-      $('c-next').hidden = !n; if (n) $('c-next-a').textContent = `When you finish: ${n.n}`;
+      $('c-next').hidden = !n; $('c-cert').hidden = t !== 'ai'; if (n) $('c-next-a').textContent = `When you finish: ${n.n}`;
     };
     paint();
     const show = flow(['path', 'level', 'course', 'course-done'], id => { if (id === 'course-done' && !signed) { $('course-done').hidden = true; $('path').hidden = false; } });
