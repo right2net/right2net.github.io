@@ -427,15 +427,30 @@ section[id]{scroll-margin-top:12px}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap"><a class="brand" href="index.html" aria-label="Right2Net home"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="mark-arcs" fill="none" stroke-width="9" stroke-linecap="round"><path d="M34.44 62.44 A22 22 0 0 1 65.56 62.44"/><path d="M20.3 48.3 A42 42 0 0 1 79.7 48.3"/><path d="M6.16 34.16 A62 62 0 0 1 93.84 34.16"/></g><circle class="mark-dot" cx="50" cy="78" r="9"/></svg><span>Right<b>2</b>Net</span></a>
-<nav aria-label="Main"><ul class="nav"><li><a href="start.html">Start here</a></li><li><a href="tools.html">Tools</a></li><li><a href="learn.html">Learn</a></li><li><a href="mission.html">Our mission</a></li><li><a href="work.html">Our work</a></li><li><a href="involved.html" class="nav-cta">Get involved</a></li></ul></nav></div></header>
+<nav aria-label="Main"><ul class="nav"><li><a href="start.html">Start here</a></li><li><a href="tools.html">Tools</a></li><li><a href="learn.html" aria-current="true">Learn</a></li><li><a href="mission.html">Our mission</a></li><li><a href="work.html">Our work</a></li><li><a href="involved.html" class="nav-cta">Get involved</a></li></ul></nav></div></header>
 <main id="main">
 <section class="flow"><div class="wrap narrow">
-<div id="certified"><p class="crumb"><a href="learn.html">Back to Learn</a></p><p class="eyebrow">Get certified</p><h1>Study for the Claude Associate exam.</h1><p class="lead">A free study coach for the Claude Certified Associate, Foundations exam. It is for people who use AI at work.</p>
-  <ul class="facts"><li>Short lessons for all six exam areas</li><li>Practice questions from real work situations</li><li>Flashcards and tips for exam day</li><li>Four timed practice exams, with 70 questions each</li><li>A clear sign when you look ready to book</li></ul>
-  <p class="gap-top"><a class="btn" href="https://claude.ai/artifact/EWggJ4Uk2MBUrzadqHb7s2" target="_blank" rel="noopener">Open the study coach</a></p>
-  <p class="note">It's free, and there is no sign-up. Your progress stays in your browser, on your device. It needs an internet connection.</p>
+<div id="certified"><p class="crumb"><a href="learn.html">Back to Learn</a></p><p class="eyebrow">Get certified</p><h1 tabindex="-1">Study for the Claude Associate exam.</h1><p class="lead">A free study coach for the Claude Certified Associate, Foundations exam. It is for people who use AI at work.</p>
+  <p>The study coach is free. The real exam costs $99. Right now, you can only book it if your company is a Claude partner. Ask your employer first. Anyone can use the coach to learn.</p>
+  <ul class="facts"><li>Short lessons for all six exam areas</li><li>Practice questions from real work situations</li><li>Flashcards and tips for exam day</li><li>Four timed practice exams, with 70 questions each</li><li>Your scores, so you can see when you are ready</li></ul>
+  <h2>Start studying</h2><p>It's free. Sign up, and the study coach opens. If this is your first sign-up, we also email you the link.</p>
+  <form id="s-form" novalidate>
+      <label>First name or nickname<input id="s-name" autocomplete="given-name" required></label>
+      <label>Email<input id="s-email" type="email" autocomplete="email" required></label>
+      <label class="check full"><input id="s-ok" type="checkbox" required> It's OK for Right2Net to send me one welcome email.</label>
+      <label class="check full"><input id="s-news" type="checkbox"> Also tell me about new courses and Right2Net news. (Optional)</label>
+      <div class="full"><button class="btn" type="submit">Sign up and open the study coach</button></div>
+      <div id="s-out" class="out full" role="status" aria-live="polite" hidden></div>
+      <p class="note full">We keep your name, email and choice in a private list. We don't ask where you live, and we never sell or share your details. Write to info@right2net.org any time to be removed.</p>
+    </form>
+  <p class="note">Don't want to sign up? <a id="s-direct" href="https://claude.ai/artifact/EWggJ4Uk2MBUrzadqHb7s2" target="_blank" rel="noopener">Go to the study coach</a>.</p>
+  <p class="note">Your progress is saved on your device, or in your Claude account if you are signed in. The study coach needs an internet connection.</p>
   <p class="note">This is an unofficial study aid from Right2Net. Right2Net is not affiliated with Anthropic, and Anthropic does not endorse it. Check that Claude is offered in your country.</p>
   <h2>New to AI?</h2><ul class="picks"><li><a href="courses.html">Take a free AI course first</a></li><li><a href="learn.html#ai">Try your first conversation with AI</a></li></ul></div>
+<div id="coach-done"><p class="eyebrow">You're signed up</p><h1 tabindex="-1">Your study coach is ready.</h1><p class="lead" id="s-msg"></p>
+  <p><a class="btn" id="s-open" href="https://claude.ai/artifact/EWggJ4Uk2MBUrzadqHb7s2" target="_blank" rel="noopener">Open the study coach</a></p>
+  <p class="note">Save this link. You can come back to it any time.</p>
+  <h2>What next?</h2><ul class="picks"><li><a href="courses.html">Take a free AI course</a></li><li><a href="learn.html">Go back to Learn</a></li></ul></div>
 </div></section>
 </main>
 <footer class="site-foot"><div class="wrap"><div class="foot-line"><a class="brand" href="index.html" aria-label="Right2Net home"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="mark-arcs" fill="none" stroke-width="9" stroke-linecap="round"><path d="M34.44 62.44 A22 22 0 0 1 65.56 62.44"/><path d="M20.3 48.3 A42 42 0 0 1 79.7 48.3"/><path d="M6.16 34.16 A62 62 0 0 1 93.84 34.16"/></g><circle class="mark-dot" cx="50" cy="78" r="9"/></svg><span>Right<b>2</b>Net</span></a><span>© <span id="yr">2026</span> Right2Net. Internet access is a right.</span></div>
@@ -526,6 +541,8 @@ section[id]{scroll-margin-top:12px}
     { t: 'digital', l: 2, n: 'Digital Safety and Security Awareness', by: 'Cisco Networking Academy', u: 'https://www.netacad.com/courses/digital-safety-security?courseLang=en-US', d: 'Learn to keep yourself and your information safe online.', h: 'About 6 hours', b: 'Free badge when you pass' },
     { t: 'digital', l: 3, n: 'Networking Basics', by: 'Cisco Networking Academy', u: 'https://www.netacad.com/courses/networking-basics?courseLang=en-US', d: 'Learn how computers connect to each other and to the internet.', h: 'About 22 hours', b: 'Free badge when you pass' },
   ];
+  // The study coach on the Get certified page. n is its name in the welcome email.
+  const COACH = { n: 'Study coach for the Claude Associate exam', u: 'https://claude.ai/artifact/EWggJ4Uk2MBUrzadqHb7s2' };
   // Offline kits: the steps shown on the page, and the page that opens right after sign-up.
   const KITS = {
     'Dictionary': { u: 'https://get.kiwix.org/en/solutions/applications/kiwix-reader/', how: ['Get the free app called Kiwix. On a phone, look for it in your app store.', 'Open Kiwix. Search for "Wiktionary". Choose the Simple English one. It is smaller. The full English one can be more than 10 GB.', 'Look at the size. Then download it on Wi-Fi.', 'Turn off your internet. Look for one word. Does it work? You are ready.'] },
@@ -585,6 +602,13 @@ section[id]{scroll-margin-top:12px}
     document.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => { l = Number(b.dataset.level); paint(); show('course', true); }));
     $('c-next-a').addEventListener('click', () => { l += 1; paint(); });
     signUp('j', () => `${TOPICS[t]}, ${LEVELS[l]}`, () => now().u, () => { signed = true; show('course-done', true); });
+  }
+
+  if ($('coach-done')) {
+    let signed = false;
+    $('s-direct').href = $('s-open').href = COACH.u;
+    const show = flow(['certified', 'coach-done'], id => { if (id === 'coach-done' && !signed) { $('coach-done').hidden = true; $('certified').hidden = false; } });
+    signUp('s', () => 'Get certified, Study coach', () => COACH.u, () => { signed = true; show('coach-done', true); });
   }
 
   if ($('your-kit')) {

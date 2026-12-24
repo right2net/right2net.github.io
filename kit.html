@@ -543,6 +543,8 @@ section[id]{scroll-margin-top:12px}
     { t: 'digital', l: 2, n: 'Digital Safety and Security Awareness', by: 'Cisco Networking Academy', u: 'https://www.netacad.com/courses/digital-safety-security?courseLang=en-US', d: 'Learn to keep yourself and your information safe online.', h: 'About 6 hours', b: 'Free badge when you pass' },
     { t: 'digital', l: 3, n: 'Networking Basics', by: 'Cisco Networking Academy', u: 'https://www.netacad.com/courses/networking-basics?courseLang=en-US', d: 'Learn how computers connect to each other and to the internet.', h: 'About 22 hours', b: 'Free badge when you pass' },
   ];
+  // The study coach on the Get certified page. n is its name in the welcome email.
+  const COACH = { n: 'Study coach for the Claude Associate exam', u: 'https://claude.ai/artifact/EWggJ4Uk2MBUrzadqHb7s2' };
   // Offline kits: the steps shown on the page, and the page that opens right after sign-up.
   const KITS = {
     'Dictionary': { u: 'https://get.kiwix.org/en/solutions/applications/kiwix-reader/', how: ['Get the free app called Kiwix. On a phone, look for it in your app store.', 'Open Kiwix. Search for "Wiktionary". Choose the Simple English one. It is smaller. The full English one can be more than 10 GB.', 'Look at the size. Then download it on Wi-Fi.', 'Turn off your internet. Look for one word. Does it work? You are ready.'] },
@@ -602,6 +604,13 @@ section[id]{scroll-margin-top:12px}
     document.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => { l = Number(b.dataset.level); paint(); show('course', true); }));
     $('c-next-a').addEventListener('click', () => { l += 1; paint(); });
     signUp('j', () => `${TOPICS[t]}, ${LEVELS[l]}`, () => now().u, () => { signed = true; show('course-done', true); });
+  }
+
+  if ($('coach-done')) {
+    let signed = false;
+    $('s-direct').href = $('s-open').href = COACH.u;
+    const show = flow(['certified', 'coach-done'], id => { if (id === 'coach-done' && !signed) { $('coach-done').hidden = true; $('certified').hidden = false; } });
+    signUp('s', () => 'Get certified, Study coach', () => COACH.u, () => { signed = true; show('coach-done', true); });
   }
 
   if ($('your-kit')) {
