@@ -1,5 +1,5 @@
 // Written by build.mjs. Newest page when online, saved page when not.
-const CACHE = 'r2n-3e7d8c6cc9';
+const CACHE = 'r2n-04771543bc';
 const FILES = ['./', 'index.html', 'start.html', 'tools.html', 'learn.html', 'courses.html', 'certified.html', 'kit.html', 'mission.html', 'work.html', 'involved.html'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('r2n-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
