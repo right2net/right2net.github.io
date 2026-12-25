@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our work | Right2Net</title>
-<meta name="description" content="Where Right2Net stands today, what comes next, and how our first project will work.">
+<meta name="description" content="Where Right2Net stands today, what comes next, and how we connect people and places.">
 <link rel="canonical" href="https://right2net.org/work.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Right2Net">
 <meta property="og:title" content="Start small. Do it well. Widen the circle.">
-<meta property="og:description" content="Where Right2Net stands today, what comes next, and how our first project will work.">
+<meta property="og:description" content="Where Right2Net stands today, what comes next, and how we connect people and places.">
 <meta property="og:url" content="https://right2net.org/work.html">
 <meta property="og:image" content="https://right2net.org/og.png">
 <meta property="og:image:width" content="1200">
@@ -446,7 +446,7 @@ section[id]{scroll-margin-top:12px}
 <section class="band" aria-labelledby="f-h"><div class="wrap split">
   <div><h2 class="h-headline" id="f-h">How we connect people and places</h2><p class="intro">One person, then a group, then a place: a school, a library or a community center.</p>
   <p class="intro">Six steps, learned from an earlier effort that brought Wi-Fi to a local library.</p>
-  <p class="intro">Do you know a place that needs a connection? <a href="involved.html">Tell us</a>.</p></div>
+  <p class="intro">Do you know a place that needs a connection? <a href="involved.html#place">Tell us</a>.</p></div>
   <ol class="steps">
     <li><h3>Listen first</h3><p>We ask who needs to connect, what for, and what is already there.</p></li>
     <li><h3>Put safety before speed</h3><p>We check local rules and risks first. We never share a name, a face or a location without a clear yes.</p></li>
@@ -747,9 +747,15 @@ section[id]{scroll-margin-top:12px}
   const f = $('f'), out = $('out');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The "Partner" and "Volunteer" rows fill in the matching choice in the form.
+  // The "Partner", "Volunteer" and "Tell us about a place" rows fill in the matching choice in the form.
+  // PLACE must stay the same words as the choice in involved.html. The "Places" tab in the sheet looks for them.
+  const PLACE = 'Tell us about a place';
+  const hint = () => { if ($('msg')) $('msg').placeholder = $('help').value === PLACE ? 'What is the place? Where is it? Why does it need a connection?' : 'Tell us a little about yourself or your idea'; };
+  // A link that ends in #place, like the one on Our work, opens the form with that choice made.
+  const pick = () => { if (location.hash === '#place') { $('help').value = PLACE; hint(); f.scrollIntoView({ block: 'start' }); } };
+  if (f) { $('help').addEventListener('change', hint); addEventListener('pageshow', pick); addEventListener('hashchange', pick); }
   document.querySelectorAll('[data-help]').forEach(b => b.addEventListener('click', () => {
-    $('help').value = b.dataset.help;
+    $('help').value = b.dataset.help; hint();
     f.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
     $('name').focus({ preventScroll: true });
   }));
@@ -774,7 +780,7 @@ section[id]{scroll-margin-top:12px}
     send({ name, email, place: $('loc').value.trim(), help: $('help').value, message: $('msg').value.trim() })
       .then(() => {
         say(`Thank you, ${name}! We got your note and will be in touch soon.`);
-        f.reset();
+        f.reset(); hint();
       })
       .catch(() => {
         say('Something went wrong. Please email us at info@right2net.org.', true);

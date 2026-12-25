@@ -440,6 +440,7 @@ section[id]{scroll-margin-top:12px}
     <ul class="ways">
       <li><button class="way" type="button" data-help="Partner with us"><span class="way-name">Partner with us</span><span class="way-what">For people in connectivity, telecom, humanitarian tech, AI or policy.</span><span class="way-go">Choose →</span></button></li>
       <li><button class="way" type="button" data-help="Volunteer"><span class="way-name">Volunteer</span><span class="way-what">Design, writing, network engineering, teaching, grant writing.</span><span class="way-go">Choose →</span></button></li>
+      <li id="place"><button class="way" type="button" data-help="Tell us about a place"><span class="way-name">Tell us about a place</span><span class="way-what">A school, library or community center that needs a connection.</span><span class="way-go">Choose →</span></button></li>
       <li><a class="way" href="https://www.linkedin.com/company/right2net/"><span class="way-name">Follow along</span><span class="way-what">Stories and progress on LinkedIn.</span><span class="way-go">LinkedIn →</span></a></li>
     </ul>
     <p class="mail">Prefer email? Write to <a href="mailto:info@right2net.org">info@right2net.org</a></p>
@@ -448,7 +449,7 @@ section[id]{scroll-margin-top:12px}
     <label>Name<input id="name" name="name" autocomplete="name" required></label>
     <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
     <label>Country or city<input id="loc" name="location"></label>
-    <label>How would you like to help?<select id="help" name="help"><option>Partner with us</option><option>Volunteer</option><option>Media or press</option><option>Just following along</option></select></label>
+    <label>How would you like to help?<select id="help" name="help"><option>Partner with us</option><option>Volunteer</option><option>Tell us about a place</option><option>Media or press</option><option>Just following along</option></select></label>
     <label class="full">Message<textarea id="msg" name="message" placeholder="Tell us a little about yourself or your idea"></textarea></label>
     <label class="check full"><input id="ok" type="checkbox" required> It's OK for Right2Net to contact me about this.</label>
     <div class="full"><button class="btn" type="submit">Send</button></div>
@@ -742,9 +743,15 @@ section[id]{scroll-margin-top:12px}
   const f = $('f'), out = $('out');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The "Partner" and "Volunteer" rows fill in the matching choice in the form.
+  // The "Partner", "Volunteer" and "Tell us about a place" rows fill in the matching choice in the form.
+  // PLACE must stay the same words as the choice in involved.html. The "Places" tab in the sheet looks for them.
+  const PLACE = 'Tell us about a place';
+  const hint = () => { if ($('msg')) $('msg').placeholder = $('help').value === PLACE ? 'What is the place? Where is it? Why does it need a connection?' : 'Tell us a little about yourself or your idea'; };
+  // A link that ends in #place, like the one on Our work, opens the form with that choice made.
+  const pick = () => { if (location.hash === '#place') { $('help').value = PLACE; hint(); f.scrollIntoView({ block: 'start' }); } };
+  if (f) { $('help').addEventListener('change', hint); addEventListener('pageshow', pick); addEventListener('hashchange', pick); }
   document.querySelectorAll('[data-help]').forEach(b => b.addEventListener('click', () => {
-    $('help').value = b.dataset.help;
+    $('help').value = b.dataset.help; hint();
     f.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
     $('name').focus({ preventScroll: true });
   }));
@@ -769,7 +776,7 @@ section[id]{scroll-margin-top:12px}
     send({ name, email, place: $('loc').value.trim(), help: $('help').value, message: $('msg').value.trim() })
       .then(() => {
         say(`Thank you, ${name}! We got your note and will be in touch soon.`);
-        f.reset();
+        f.reset(); hint();
       })
       .catch(() => {
         say('Something went wrong. Please email us at info@right2net.org.', true);

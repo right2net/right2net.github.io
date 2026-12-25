@@ -788,9 +788,15 @@ section[id]{scroll-margin-top:12px}
   const f = $('f'), out = $('out');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The "Partner" and "Volunteer" rows fill in the matching choice in the form.
+  // The "Partner", "Volunteer" and "Tell us about a place" rows fill in the matching choice in the form.
+  // PLACE must stay the same words as the choice in involved.html. The "Places" tab in the sheet looks for them.
+  const PLACE = 'Tell us about a place';
+  const hint = () => { if ($('msg')) $('msg').placeholder = $('help').value === PLACE ? 'What is the place? Where is it? Why does it need a connection?' : 'Tell us a little about yourself or your idea'; };
+  // A link that ends in #place, like the one on Our work, opens the form with that choice made.
+  const pick = () => { if (location.hash === '#place') { $('help').value = PLACE; hint(); f.scrollIntoView({ block: 'start' }); } };
+  if (f) { $('help').addEventListener('change', hint); addEventListener('pageshow', pick); addEventListener('hashchange', pick); }
   document.querySelectorAll('[data-help]').forEach(b => b.addEventListener('click', () => {
-    $('help').value = b.dataset.help;
+    $('help').value = b.dataset.help; hint();
     f.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
     $('name').focus({ preventScroll: true });
   }));
@@ -815,7 +821,7 @@ section[id]{scroll-margin-top:12px}
     send({ name, email, place: $('loc').value.trim(), help: $('help').value, message: $('msg').value.trim() })
       .then(() => {
         say(`Thank you, ${name}! We got your note and will be in touch soon.`);
-        f.reset();
+        f.reset(); hint();
       })
       .catch(() => {
         say('Something went wrong. Please email us at info@right2net.org.', true);
