@@ -99,7 +99,6 @@ a{color:inherit}
 .nav{display:flex;align-items:center;gap:0 24px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:14px;font-weight:400}
 .nav a{display:inline-block;padding-block:12px;text-decoration:none;color:var(--ink-muted)}
 .nav a:hover{color:var(--ink)}
-.nav .nav-cta{color:var(--accent)}
 
 /* Buttons and links */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:700 16px/1 var(--sans);text-decoration:none;cursor:pointer}
@@ -388,18 +387,10 @@ h1:focus,h2:focus{outline:none}
 .todo:empty{display:none}
 .todo li{padding-block:5px}
 .answer .join-steps{margin-top:12px;color:var(--ink)}
-.rq{padding-block:16px;border-top:1px solid var(--hairline)}
-.rq p{font-size:18px}
-#ready .scs,#fix.choose{margin-top:0}
-.speed{margin-top:32px;padding-top:24px;border-top:1px solid var(--hairline)}
-.speed h3,.pay h3,.after{font-size:26px}
-.speed .btn{margin-top:20px}
-.speed .answer-big{margin-top:20px;font-size:34px;color:var(--accent)}
-.speed .answer-big:empty{display:none}
+.after{font-size:26px;margin-top:40px}
+#fix.choose{margin-top:0}
 .signs{display:block}
 .signs .check{padding-block:10px}
-.pay h3:not(:first-child),.after{margin-top:40px}
-.pay h3+p{margin-top:12px}
 #scam .note{margin-top:20px}
 section[id]{scroll-margin-top:12px}
 
@@ -440,14 +431,13 @@ section[id]{scroll-margin-top:12px}
 .ask ol{margin:16px 0 0;padding-left:24px;max-width:62ch}
 .ask li{padding-block:6px}
 
-/* Our work */
+/* Steps, on Our mission (they were on Our work until Dec 29, 2026) */
 .split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px clamp(24px,6vw,80px);align-items:start}
 .steps,.updates{margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);padding-block:24px;border-top:1px solid var(--hairline)}
 .steps li::before{content:counter(s);grid-row:1 / span 2;font:700 32px/1 var(--head);color:var(--accent)}
 .steps h3,.updates h3{font-size:24px}
 .steps p,.updates h3+p{color:var(--ink-muted);margin-top:8px}
-.updates .cap{margin:0 0 8px}
 
 /* Narrow screens */
 @media (max-width:820px){
@@ -460,6 +450,7 @@ section[id]{scroll-margin-top:12px}
   .gap .wrap{gap:40px}
 }
 @media (max-width:640px){.prompts{grid-template-columns:minmax(0,1fr)}.nav{gap:0 16px}.first{gap:16px}.first-art .spot{width:110px}}
+@media (max-width:440px){.site-head nav{flex:1 1 100%}.nav{justify-content:space-between;gap:0 6px}} /* four tabs on one line */
 @media (max-width:520px){
   form{grid-template-columns:minmax(0,1fr)}
   .pull p{font-size:22px}
@@ -469,7 +460,7 @@ section[id]{scroll-margin-top:12px}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap"><a class="brand" href="index.html" aria-label="Right2Net home"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="mark-arcs" fill="none" stroke-width="9" stroke-linecap="round"><path d="M34.44 62.44 A22 22 0 0 1 65.56 62.44"/><path d="M20.3 48.3 A42 42 0 0 1 79.7 48.3"/><path d="M6.16 34.16 A62 62 0 0 1 93.84 34.16"/></g><circle class="mark-dot" cx="50" cy="78" r="9"/></svg><span>Right<b>2</b>Net</span></a>
-<nav aria-label="Main"><ul class="nav"><li><a href="start.html">Start here</a></li><li><a href="tools.html">Tools</a></li><li><a href="learn.html">Learn</a></li><li><a href="mentorship.html">Mentorship</a></li><li><a href="mission.html">Our mission</a></li><li><a href="work.html">Our work</a></li><li><a href="involved.html" class="nav-cta">Get involved</a></li></ul></nav></div></header>
+<nav aria-label="Main"><ul class="nav"><li><a href="index.html">Start here</a></li><li><a href="mission.html">Our mission</a></li><li><a href="learn.html">Learn</a></li><li><a href="mentorship.html">Mentorship</a></li></ul></nav></div></header>
 <main id="main">
 <section class="flow"><div class="wrap narrow">
   <p class="eyebrow">Privacy</p><h1>Your privacy at Right2Net.</h1>
@@ -536,11 +527,8 @@ section[id]{scroll-margin-top:12px}
     document.querySelectorAll('.art').forEach(s => io.observe(s));
   }
 
-  // Library filter
-  document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('#lib > li').forEach(li => { li.hidden = b.dataset.filter !== 'all' && !li.dataset.tags.split(' ').includes(b.dataset.filter); });
-  }));
+  // The planner moved from Learn to its own page on Dec 29, 2026. Old links still find it.
+  if (location.hash === '#planner' && !$('plan')) location.replace('plan.html');
 
   // Connection planner. 1 Mbps for one hour is 0.45 GB.
   if ($('plan')) {
@@ -653,6 +641,8 @@ section[id]{scroll-margin-top:12px}
     paint();
     const show = flow(['path', 'level', 'course', 'course-done'], id => { if (id === 'course-done' && !signed) { $('course-done').hidden = true; $('path').hidden = false; } });
     document.querySelectorAll('[data-topic]').forEach(b => b.addEventListener('click', () => { t = b.dataset.topic; paint(); show('level', true); }));
+    // Links from Learn, like courses.html#ai, have the topic chosen already.
+    document.querySelector(`[data-topic="${location.hash.slice(1)}"]`)?.click();
     document.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => { l = Number(b.dataset.level); paint(); show('course', true); }));
     $('c-next-a').addEventListener('click', () => { l += 1; paint(); });
     signUp('j', () => `${TOPICS[t]}, ${LEVELS[l]}`, () => now().u, () => { signed = true; show('course-done', true); });
@@ -754,29 +744,12 @@ section[id]{scroll-margin-top:12px}
 
     $('st-share').addEventListener('click', e => {
       const b = e.currentTarget, url = 'https://right2net.org/start.html';
-      if (navigator.share) navigator.share({ title: 'Start here: first steps online', url }).catch(() => {}); else copy(b, url);
+      if (navigator.share) navigator.share({ title: 'First steps online', url }).catch(() => {}); else copy(b, url);
     });
   }
 
   // Tools page. Answers never leave the device.
-  if ($('rq-out')) {
-    const rows = [...document.querySelectorAll('.rq')], add = (list, items) => list.replaceChildren(...items);
-    let score = 0;
-    const tally = () => {
-      const ans = rows.map(r => r.querySelector('[aria-pressed=true]')), left = ans.filter(a => !a).length;
-      if (left) { $('rq-score').textContent = left === 8 ? 'Answer all eight to see your score.' : `${left} to go.`; return; }
-      score = ans.filter(a => a.dataset.v === '1').length;
-      $('rq-score').textContent = `You're ${score} out of 8 ready.`;
-      $('rq-say').textContent = score === 8 ? 'You could help your whole street. Show someone else how.' : score >= 5 ? 'You would be fine for most of the day. A few small things would make it easier.' : 'Good to know today, while everything works. Start with the first one below.';
-      add($('rq-todo'), rows.filter((r, i) => ans[i].dataset.v === '0').map(r => { const li = document.createElement('li'); if (r.dataset.url) { const a = document.createElement('a'); a.href = r.dataset.url; a.textContent = r.dataset.fix; li.append(a); } else li.textContent = r.dataset.fix; return li; }));
-      $('rq-share').hidden = false;
-    };
-    rows.forEach(r => r.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { r.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); tally(); })));
-    $('rq-share').addEventListener('click', e => {
-      const text = `I'm ${score} out of 8 ready for a day without internet. How about you?`, url = 'https://right2net.org/tools.html#ready', b = e.currentTarget;
-      if (navigator.share) navigator.share({ text, url }).catch(() => {}); else copy(b, `${text} ${url}`);
-    });
-
+  if ($('fix')) {
     const val = n => $('fix').querySelector(`[name=${n}]:checked`).value;
     const advise = () => {
       const how = val('how'), what = val('what'), who = val('who'), t = [];
@@ -794,29 +767,11 @@ section[id]{scroll-margin-top:12px}
           if (what === 'all') t.push('Turn on Data Saver, so apps in the background stop using your connection.', 'Try again at a quieter time, such as early morning.');
           if (who !== 'fine') t.push('Ask your phone company if there is a problem in your area.');
         }
-        if (who !== 'fine') t.push('Still nothing? See if there is an outage, at the bottom of this page.');
+        if (who !== 'fine') t.push('Still nothing? Look at the maps below. The internet may be down for everyone.');
       }
-      add($('fix-out'), t.map(x => { const li = document.createElement('li'); li.textContent = x; return li; }));
+      $('fix-out').replaceChildren(...t.map(x => { const li = document.createElement('li'); li.textContent = x; return li; }));
     };
     $('fix').addEventListener('change', advise); $('fix').addEventListener('submit', e => e.preventDefault()); advise();
-
-    // Rough speed: time a 1 MB download. Very fast lines finish too quickly to measure well, so the top is "more than 25".
-    $('sp-go').addEventListener('click', async e => {
-      const b = e.currentTarget, stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
-      b.disabled = true; $('sp-num').textContent = 'Checking...'; $('sp-say').textContent = '';
-      let got = 0, t0 = 0;
-      try {
-        const r = await fetch('speed.bin?' + Date.now(), { cache: 'no-store', signal: stop.signal });
-        if (!r.ok) throw new Error('missing');
-        t0 = performance.now();
-        const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; }
-      } catch (err) { if (err.name !== 'AbortError') got = 0; }
-      clearTimeout(timer); b.disabled = false; b.textContent = 'Check again';
-      if (!got) { $('sp-num').textContent = "We couldn't check."; $('sp-say').textContent = 'You may be offline, or the connection dropped. Try the steps above.'; return; }
-      const m = got * 8 / 1e6 / Math.max(.001, (performance.now() - t0) / 1000);
-      $('sp-num').textContent = m > 25 ? 'More than 25 Mbps' : `About ${m < 10 ? m.toFixed(1) : Math.round(m)} Mbps`;
-      $('sp-say').textContent = m < 1 ? 'Enough for messages and simple pages. Download things at a quieter time and use them offline.' : m < 1.5 ? 'Good for reading and messages. Video calls may break up, so try voice only.' : m < 4 ? 'Enough for one video call. Choose lower quality for videos.' : m <= 25 ? 'Good for video lessons and calls, for a person or two at once.' : 'Plenty for video, calls and downloads. If something is slow, it is probably that app or your Wi-Fi.';
-    });
 
     const signs = [...$('sg').querySelectorAll('input')];
     $('sg').addEventListener('change', () => {
@@ -834,8 +789,9 @@ section[id]{scroll-margin-top:12px}
   // PLACE must stay the same words as the choice in involved.html. The "Places" tab in the sheet looks for them.
   const PLACE = 'Tell us about a place';
   const hint = () => { if ($('msg')) $('msg').placeholder = $('help').value === PLACE ? 'What is the place? Where is it? Why does it need a connection?' : 'Tell us a little about yourself or your idea'; };
-  // A link that ends in #place, like the one on Our work, opens the form with that choice made.
-  const pick = () => { if (location.hash === '#place') { $('help').value = PLACE; hint(); f.scrollIntoView({ block: 'start' }); } };
+  // A link that ends in #partner, #volunteer or #place, like the ones on Start here, opens the form with that choice made.
+  const CHOICE = { '#partner': 'Partner with us', '#volunteer': 'Volunteer', '#place': PLACE };
+  const pick = () => { if (CHOICE[location.hash]) { $('help').value = CHOICE[location.hash]; hint(); f.scrollIntoView({ block: 'start' }); } };
   if (f) { $('help').addEventListener('change', hint); addEventListener('pageshow', pick); addEventListener('hashchange', pick); }
   document.querySelectorAll('[data-help]').forEach(b => b.addEventListener('click', () => {
     $('help').value = b.dataset.help; hint();
