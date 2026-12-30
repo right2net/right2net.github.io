@@ -352,6 +352,34 @@ h1:focus,h2:focus{outline:none}
 .beliefs h3{font-size:24px}
 .beliefs p{color:var(--ink-muted);margin-top:6px}
 
+/* Mentorship: the night sky fills the page top, from edge to edge */
+.dream{padding-bottom:0}
+#mentor{scroll-margin-top:24px}
+.dream .edge{fill:var(--mist)}
+.dream .wrap{display:block;text-align:center}
+.dream h1{font-size:clamp(40px,7vw,76px);max-width:none;margin-inline:auto}
+.dream .lead{max-width:46ch;margin-inline:auto;font-size:clamp(18px,1.8vw,21px)}
+.dream .actions{justify-content:center;margin-top:32px}
+.dream .scene{max-width:none;margin-top:clamp(8px,2vw,24px);position:relative}
+.art-dream{height:clamp(400px,54.2vw,900px);overflow:hidden}
+.dream .pause{position:absolute;right:max(var(--gutter),env(safe-area-inset-right,0px));bottom:28px;color:#FFFFFF}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,80px)}
+.sides p{font-size:18px;margin-top:16px;max-width:52ch}
+.sides .btn{margin-top:28px}
+@media (max-width:820px){.sides{grid-template-columns:minmax(0,1fr)}}
+.drift,.twinkle{animation:0s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:no-preference){.drift{animation-name:drift}.twinkle{animation-name:twinkle}}
+@keyframes drift{from{transform:translateY(-6px)}to{transform:translateY(7px)}}
+@keyframes twinkle{from{opacity:1}to{opacity:.45}}
+.still .drift,.still .twinkle{animation:none}
+.off .drift,.off .twinkle{animation-play-state:paused}
+.topics{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.topics legend{padding:0 0 12px;font-size:14px;font-weight:700}
+.tight{margin-top:-8px}
+.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.contact-copy .facts{color:var(--ink)}
+@media (max-width:520px){.topics{grid-template-columns:minmax(0,1fr)}}
+
 /* Tools */
 .answer{margin-top:24px;padding:clamp(18px,3vw,28px);background:var(--mist);border-radius:var(--r-card)}
 .answer-big{font:700 26px/1.25 var(--head)}
@@ -441,7 +469,7 @@ section[id]{scroll-margin-top:12px}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap"><a class="brand" href="index.html" aria-label="Right2Net home"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="mark-arcs" fill="none" stroke-width="9" stroke-linecap="round"><path d="M34.44 62.44 A22 22 0 0 1 65.56 62.44"/><path d="M20.3 48.3 A42 42 0 0 1 79.7 48.3"/><path d="M6.16 34.16 A62 62 0 0 1 93.84 34.16"/></g><circle class="mark-dot" cx="50" cy="78" r="9"/></svg><span>Right<b>2</b>Net</span></a>
-<nav aria-label="Main"><ul class="nav"><li><a href="start.html">Start here</a></li><li><a href="tools.html">Tools</a></li><li><a href="learn.html" aria-current="true">Learn</a></li><li><a href="mission.html">Our mission</a></li><li><a href="work.html">Our work</a></li><li><a href="involved.html" class="nav-cta">Get involved</a></li></ul></nav></div></header>
+<nav aria-label="Main"><ul class="nav"><li><a href="start.html">Start here</a></li><li><a href="tools.html">Tools</a></li><li><a href="learn.html" aria-current="true">Learn</a></li><li><a href="mentorship.html">Mentorship</a></li><li><a href="mission.html">Our mission</a></li><li><a href="work.html">Our work</a></li><li><a href="involved.html" class="nav-cta">Get involved</a></li></ul></nav></div></header>
 <main id="main">
 <section class="flow"><div class="wrap narrow">
 <div id="path"><p class="eyebrow">Free courses</p><h1 tabindex="-1">What do you want to learn?</h1><p class="lead">Answer two questions. Then see your course.</p>
@@ -470,11 +498,11 @@ section[id]{scroll-margin-top:12px}
   <p class="note">Don't want to sign up? <a id="c-direct" href="https://www.netacad.com/" target="_blank" rel="noopener">Go to the course</a>.</p></div>
 <div id="course-done"><p class="eyebrow">You're signed up</p><h1 tabindex="-1">Your course is ready.</h1><p class="lead" id="j-msg"></p>
   <p><a class="btn" id="c-open" href="https://www.netacad.com/" target="_blank" rel="noopener">Open my course</a></p>
-  <h2>What next?</h2><ul class="picks"><li id="c-next"><a href="#course" data-open="course" id="c-next-a">See the next course</a></li><li id="c-cert" hidden><a href="certified.html">Get certified: study for the Claude Associate exam</a></li><li><a href="#path" data-open="path">Choose another course</a></li><li><a href="start.html">Go back to your first steps</a></li></ul></div>
+  <h2>What next?</h2><ul class="picks"><li id="c-next"><a href="#course" data-open="course" id="c-next-a">See the next course</a></li><li id="c-cert" hidden><a href="certified.html">Get certified: study for the Claude Associate exam</a></li><li><a href="mentorship.html">Want to talk with a mentor? It is free</a></li><li><a href="#path" data-open="path">Choose another course</a></li><li><a href="start.html">Go back to your first steps</a></li></ul></div>
 </div></section>
 </main>
 <footer class="site-foot"><div class="wrap"><div class="foot-line"><a class="brand" href="index.html" aria-label="Right2Net home"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="mark-arcs" fill="none" stroke-width="9" stroke-linecap="round"><path d="M34.44 62.44 A22 22 0 0 1 65.56 62.44"/><path d="M20.3 48.3 A42 42 0 0 1 79.7 48.3"/><path d="M6.16 34.16 A62 62 0 0 1 93.84 34.16"/></g><circle class="mark-dot" cx="50" cy="78" r="9"/></svg><span>Right<b>2</b>Net</span></a><span>© <span id="yr">2026</span> Right2Net. Internet access is a right.</span></div>
-<ul class="foot-links"><li><a href="mailto:info@right2net.org">info@right2net.org</a></li><li><a href="https://www.linkedin.com/company/right2net/">LinkedIn</a></li></ul></div></footer>
+<ul class="foot-links"><li><a href="privacy.html">Privacy</a></li><li><a href="mailto:info@right2net.org">info@right2net.org</a></li><li><a href="https://www.linkedin.com/company/right2net/">LinkedIn</a></li></ul></div></footer>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -644,6 +672,44 @@ section[id]{scroll-margin-top:12px}
     const show = flow(['pick-kit', 'your-kit', 'kit-done'], id => { if (id === 'kit-done' && !signed) { $('kit-done').hidden = true; $('pick-kit').hidden = false; } });
     document.querySelectorAll('[data-kit]').forEach(b => b.addEventListener('click', () => { k = b.dataset.kit; paint(); show('your-kit', true); }));
     signUp('k', () => `Offline kit, ${k}`, () => KITS[k].u, () => { signed = true; show('kit-done', true); });
+  }
+
+  // Mentorship sign-up. It has its own sheet, "Right2Net mentorship tracker", and its own script there (source/email/mentorship.gs).
+  // The address comes from that sheet: Extensions, Apps Script, Deploy. Until it is filled in, the form says sign-ups are not open.
+  const MENTOR_URL = 'https://script.google.com/macros/s/AKfycbyQ7AaEyNUFxAgBmWr0fU3p-tK7rSFe930XQv5OAf53HdvWoSqA0CHMREXZX7BKu5jL/exec';
+  if ($('m-form')) {
+    const all = q => [...document.querySelectorAll(q)], form = $('m-form'), out = $('m-out');
+    const role = () => form.querySelector('[name=m-role]:checked').value;
+    const paint = () => all('[data-for]').forEach(x => { x.hidden = x.dataset.for !== role(); });
+    all('[name=m-role]').forEach(x => x.addEventListener('change', paint));
+    all('[data-role]').forEach(a => a.addEventListener('click', () => { form.querySelector(`[name=m-role][value=${a.dataset.role}]`).checked = true; paint(); }));
+    if (location.hash === '#mentor') form.querySelector('[value=Mentor]').checked = true; // from the Get involved page
+    paint();
+    const tell = m => { out.textContent = m; out.classList.add('is-error'); out.hidden = false; };
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const val = id => $(id).value.trim(), r = role(), learner = r === 'Learner';
+      const topics = learner ? val('m-topic') : all('.topics input:checked').map(x => x.value).join(', ');
+      if (!val('m-name') || !/^\S+@\S+\.\S+$/.test(val('m-email'))) return tell('Please add your name and a valid email.');
+      if (learner && !topics) return tell('Please choose what you need help with.');
+      if (!learner && (!val('m-field') || !topics)) return tell('Please add your field of work and choose at least one topic.');
+      const li = val('m-in').replace(/^(https?:\/\/)?/i, 'https://').replace(/[?#].*$/, '');
+      if (val('m-in') && !/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/\S+$/i.test(li)) return tell('That LinkedIn link does not look right. It should have linkedin.com/in/ in it. Or leave it empty.');
+      if (!$('m-age').checked || !$('m-ok').checked) return tell('Please read and tick both boxes.');
+      out.hidden = true;
+      const done = () => {
+        $('m-thanks').textContent = `Thank you, ${val('m-call') || val('m-name')}.`;
+        $('m-ask').hidden = true; $('m-done').hidden = false;
+        $('join').scrollIntoView(); $('m-thanks').focus({ preventScroll: true });
+      };
+      if (!MENTOR_URL) return tell('Sign-ups are not open yet. Please come back soon.');
+      const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending...';
+      const body = new URLSearchParams({ role: r, name: val('m-name'), call: val('m-call'), email: val('m-email'), field: learner ? '' : val('m-field'), topics, next: learner ? val('m-next') : '', linkedin: val('m-in') ? li : '', adult: 'Yes', terms: 'Yes', web: $('m-web').value });
+      fetch(MENTOR_URL, { method: 'POST', body }).then(x => x.json())
+        .then(x => { if (!x.ok) throw new Error(); done(); })
+        .catch(() => tell("We couldn't save your sign-up. Please try again, or write to info@right2net.org."))
+        .finally(() => { btn.disabled = false; btn.textContent = 'Sign up'; });
+    });
   }
 
   // First steps. Words typed into the search, dictionary and translation boxes are not kept by Right2Net: they go straight to the site the person chose to open.
